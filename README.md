@@ -17,7 +17,7 @@
 ### 克隆项目
 
 ```bash
-git clone https://github.com/<你的用户名>/wechat-file-helper.git
+git clone https://github.com/Luchioxy/wechat-file-helper.git
 cd wechat-file-helper
 ```
 
