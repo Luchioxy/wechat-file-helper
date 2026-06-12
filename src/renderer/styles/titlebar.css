@@ -1,0 +1,135 @@
+/* 自定义标题栏样式 */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px;
+  background: var(--titlebar-bg);
+  -webkit-app-region: drag;
+  user-select: none;
+  z-index: 200;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* macOS样式 */
+.platform-darwin .titlebar {
+  padding-left: 80px; /* 为交通灯按钮留出空间 */
+}
+
+.titlebar-drag-region {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.titlebar-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.titlebar-icon img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.titlebar-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 窗口控制按钮 */
+.titlebar-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.platform-darwin .titlebar-controls {
+  display: none; /* macOS使用系统交通灯按钮 */
+}
+
+.titlebar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 28px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.titlebar-button:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.titlebar-button:active {
+  background: var(--active-bg);
+}
+
+.titlebar-button.close:hover {
+  background: var(--close-hover-bg);
+  color: white;
+}
+
+.titlebar-button.close:active {
+  background: var(--close-active-bg);
+  color: white;
+}
+
+/* 窗口最大化时的样式 */
+.titlebar-button.maximized .maximize-icon {
+  display: none;
+}
+
+.titlebar-button.maximized .restore-icon {
+  display: block;
+}
+
+.titlebar-button:not(.maximized) .maximize-icon {
+  display: block;
+}
+
+.titlebar-button:not(.maximized) .restore-icon {
+  display: none;
+}
+
+/* Windows 11 圆角效果 */
+.platform-win32 .titlebar {
+  border-radius: 12px 12px 0 0;
+}
+
+.platform-win32 body {
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+/* 最大化时去掉圆角和边框 */
+.platform-win32.maximized body {
+  border-radius: 0;
+  border: none;
+}
+
+/* 毛玻璃效果 */
+.titlebar.vibrancy {
+  background: var(--titlebar-vibrancy-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}

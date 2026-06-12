@@ -1,0 +1,180 @@
+/* 主题变量 - 浅色模式 */
+:root,
+[data-theme="light"] {
+  /* 背景色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #ebebeb;
+
+  /* 文本色 */
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+
+  /* 主题色 */
+  --accent-color: #07c160;
+  --accent-color-hover: #06ad56;
+  --accent-color-light: rgba(7, 193, 96, 0.1);
+
+  /* 边框色 */
+  --border-color: #e5e5e5;
+  --border-color-light: #f0f0f0;
+
+  /* 交互状态 */
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --active-bg: rgba(0, 0, 0, 0.1);
+
+  /* 标题栏 */
+  --titlebar-bg: #ffffff;
+  --titlebar-vibrancy-bg: rgba(255, 255, 255, 0.8);
+
+  /* 关闭按钮 */
+  --close-hover-bg: #c42b1c;
+  --close-active-bg: #a82315;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+  /* 进度条 */
+  --progress-bg: #e5e5e5;
+
+  /* 状态颜色 */
+  --success-color: #07c160;
+  --success-color-light: rgba(7, 193, 96, 0.1);
+  --error-color: #fa5151;
+  --error-color-light: rgba(250, 81, 81, 0.1);
+  --warning-color: #ffc300;
+  --warning-color-light: rgba(255, 195, 0, 0.1);
+  --info-color: #10aeff;
+  --info-color-light: rgba(16, 174, 255, 0.1);
+
+  /* 工具提示 */
+  --tooltip-bg: #1a1a1a;
+  --tooltip-text: #ffffff;
+
+  /* 滚动条 */
+  --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.35);
+}
+
+/* 深色模式 */
+[data-theme="dark"] {
+  /* 背景色 */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #3d3d3d;
+
+  /* 文本色 */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #666666;
+
+  /* 主题色 */
+  --accent-color: #07c160;
+  --accent-color-hover: #06ad56;
+  --accent-color-light: rgba(7, 193, 96, 0.15);
+
+  /* 边框色 */
+  --border-color: #3d3d3d;
+  --border-color-light: #2d2d2d;
+
+  /* 交互状态 */
+  --hover-bg: rgba(255, 255, 255, 0.08);
+  --active-bg: rgba(255, 255, 255, 0.12);
+
+  /* 标题栏 */
+  --titlebar-bg: #1a1a1a;
+  --titlebar-vibrancy-bg: rgba(26, 26, 26, 0.8);
+
+  /* 关闭按钮 */
+  --close-hover-bg: #c42b1c;
+  --close-active-bg: #a82315;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+
+  /* 进度条 */
+  --progress-bg: #3d3d3d;
+
+  /* 状态颜色 */
+  --success-color: #07c160;
+  --success-color-light: rgba(7, 193, 96, 0.2);
+  --error-color: #fa5151;
+  --error-color-light: rgba(250, 81, 81, 0.2);
+  --warning-color: #ffc300;
+  --warning-color-light: rgba(255, 195, 0, 0.2);
+  --info-color: #10aeff;
+  --info-color-light: rgba(16, 174, 255, 0.2);
+
+  /* 工具提示 */
+  --tooltip-bg: #3d3d3d;
+  --tooltip-text: #ffffff;
+
+  /* 滚动条 */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.35);
+}
+
+/* 主题切换过渡 */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body,
+.titlebar,
+.toolbar,
+.download-panel,
+.download-item,
+.panel-header {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 深色模式下的WebView背景 */
+[data-theme="dark"] webview {
+  background-color: #1a1a1a;
+}
+
+/* 深色模式下的滚动条优化 */
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 深色模式下的选中文本 */
+[data-theme="dark"] ::selection {
+  background: rgba(7, 193, 96, 0.3);
+  color: #ffffff;
+}
+
+/* 深色模式下的输入框 */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea {
+  background-color: #2d2d2d;
+  border-color: #3d3d3d;
+  color: #ffffff;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(7, 193, 96, 0.2);
+}
+
+/* 深色模式下的按钮 */
+[data-theme="dark"] button {
+  color: #ffffff;
+}
+
+/* Windows 11 深色模式边框 */
+.platform-win32[data-theme="dark"] body {
+  border-color: #3d3d3d;
+}
+
+/* macOS 深色模式毛玻璃 */
+.platform-darwin[data-theme="dark"] .titlebar.vibrancy {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
